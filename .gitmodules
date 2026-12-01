@@ -1,3 +1,4 @@
 [submodule "themes/articles"]
 	path = themes/articles
 	url = https://github.com/agen-gh/hugo-articles.git
+	branch = main
