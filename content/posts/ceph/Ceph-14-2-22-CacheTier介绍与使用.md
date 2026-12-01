@@ -7,7 +7,7 @@ tags: [ceph]
 
 # 1. 简介
 
-![os-recommend](https://raw.githubusercontent.com/henglgh/articles/main/static/images/ceph/ceph-14-cache-tiering.png)
+![os-recommend](https://raw.githubusercontent.com/agen-gh/articles/main/static/images/ceph/ceph-14-cache-tiering.png)
 
 ![os-recommend](../../../static/images/ceph/ceph-14-cache-tiering.png)
 
@@ -25,7 +25,7 @@ Ceph 的分级缓存机制将存储分为两个层级：
 # 2. 如何使用 Cache Tier
 
 ## 2.1. 创建 Cache Tier
-在创建 Cache Tier 之前，需要提前部署好一个基本的集群，并且提前创建好一个数据存储池和一个缓存池。集群部署可以参考 [如何使用ceph-deploy工具部署Ceph多机集群](https://henglgh.github.io/articles/posts/ceph/Ceph-14-2-22-如何使用ceph-deploy工具部署Ceph多机集群)，本文不再赘述。
+在创建 Cache Tier 之前，需要提前部署好一个基本的集群，并且提前创建好一个数据存储池和一个缓存池。集群部署可以参考 [如何使用ceph-deploy工具部署Ceph多机集群](https://agen-gh.github.io/articles/posts/ceph/Ceph-14-2-22-如何使用ceph-deploy工具部署Ceph多机集群)，本文不再赘述。
 
 为了达到更好的性能，一般情况下，缓存池应选择 replicated 类型的，数据池应该选则 erasure 类型的。
 

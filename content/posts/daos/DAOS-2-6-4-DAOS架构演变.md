@@ -9,7 +9,7 @@ tags: [daos]
 
 作为面向超算和 AI 场景的下一代分布式存储系统，DAOS 凭借其独特的架构设计，近年来备受关注。DAOS 从 2.6.x 版本开始进行了一次关键性的演进：支持在无持久内存（Persistent Memory, PMEM）环境下的稳定运行。这一变化不仅拓展了 DAOS 的应用边界，也体现了其对多样化硬件生态的深度适配能力。我们先来看一张对比图：
 
-![architecture_evolution](https://raw.githubusercontent.com/henglgh/articles/main/static/images/daos/architecture_evolution.png)
+![architecture_evolution](https://raw.githubusercontent.com/agen-gh/articles/main/static/images/daos/architecture_evolution.png)
 
 左侧是传统的 DAOS 架构，依赖于持久内存（PMEM）作为核心组件；右侧则是最新优化后的架构，在不使用 PMEM 的情况下依然能高效运作。
 
@@ -23,7 +23,7 @@ tags: [daos]
 
 # 技术细节：如何实现平滑过渡？
 
-![metadata_on_ssd](https://raw.githubusercontent.com/henglgh/articles/main/static/images/daos/metadata_on_ssd.png)
+![metadata_on_ssd](https://raw.githubusercontent.com/agen-gh/articles/main/static/images/daos/metadata_on_ssd.png)
 
 在“无 PMEM”模式下，DAOS 的核心策略是将 WAL 逻辑迁移到 DRAM 中，并通过 NVMe SSD 完成数据落盘。具体来说：
 

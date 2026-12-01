@@ -9,11 +9,11 @@ tags: [ceph]
 
 ceph-deploy 默认使用官方发布的 Ceph 安装包来搭建集群，如果想要调试这种集群,有两种方法。第一种方法是安装官方发布的对应的 dbg 包。第二种方法是使用本地编译出来的二进制文件和动态库进行相应的替换。对于后者而言，要确保对应的源码也应该在同一台机器上。
 
-本文将着重介绍如何在 `ubuntu 18.04` 中使用替换二进制方法来调试使用 ceph-deploy 部署的 Ceph 集群，Ceph 版本为 `14.2.22`。这种方法需要编译 Ceph 源码，本文不再赘述，详细请参考 [如何编译 Ceph 源码](https://henglgh.github.io/articles/posts/ceph/Ceph-14-2-22-如何编译Ceph源码.md)。
+本文将着重介绍如何在 `ubuntu 18.04` 中使用替换二进制方法来调试使用 ceph-deploy 部署的 Ceph 集群，Ceph 版本为 `14.2.22`。这种方法需要编译 Ceph 源码，本文不再赘述，详细请参考 [如何编译 Ceph 源码](https://agen-gh.github.io/articles/posts/ceph/Ceph-14-2-22-如何编译Ceph源码.md)。
 
 # 2. 集群部署
 
-本文需要调试文件系统方面的功能，因此需要提前搭建好文件系统集群，详细部署教程可以参考 [Ceph 集群部署](https://henglgh.github.io/articles/posts/ceph/Ceph-14-2-22-如何使用ceph-deploy工具部署Ceph多机集群.md)。
+本文需要调试文件系统方面的功能，因此需要提前搭建好文件系统集群，详细部署教程可以参考 [Ceph 集群部署](https://agen-gh.github.io/articles/posts/ceph/Ceph-14-2-22-如何使用ceph-deploy工具部署Ceph多机集群.md)。
 
 # 3. 调试
 

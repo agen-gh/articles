@@ -7,7 +7,7 @@ tags: [ceph]
 
 # 1. 前言
 
-![os-recommend](https://raw.githubusercontent.com/henglgh/articles/main/static/images/ceph/ceph-14-os-recommend.png)
+![os-recommend](https://raw.githubusercontent.com/agen-gh/articles/main/static/images/ceph/ceph-14-os-recommend.png)
 
 上表中是 Ceph 官方文档给出的 Ceph 14 系列的系统和内核推荐，其中在 centos 7、ubuntu 14.04、ubuntu 16.04、ubuntu 18.04 上都做了完整的测试。本文将介绍如何在 `ubuntu 18.04` 中使用 ceph-deploy 工具部署 ceph 多机集群，ceph 版本为`14.2.22`。
 
@@ -483,7 +483,7 @@ radosgw-admin user create --uid=s3user --display-name=s3user --access-key s3user
 
 **添加 s3 用户**
 
-![adduser](https://raw.githubusercontent.com/henglgh/articles/main/static/images/ceph/s3browser-adduser.png)
+![adduser](https://raw.githubusercontent.com/agen-gh/articles/main/static/images/ceph/s3browser-adduser.png)
 
 - `display name`：s3browser 工具中显示的用户名，随便写，不一定要和上述创建的用户名一样！
 - `account type`：必须要选则 s3 compatible storage！
@@ -492,13 +492,13 @@ radosgw-admin user create --uid=s3user --display-name=s3user --access-key s3user
 
 **添加 bucket**
 
-![addbucket](https://raw.githubusercontent.com/henglgh/articles/main/static/images/ceph/s3browser-addbucket.png)
+![addbucket](https://raw.githubusercontent.com/agen-gh/articles/main/static/images/ceph/s3browser-addbucket.png)
 
 bucket 名字随便写，没有规范和要求。
 
 **上传文件**
 
-![upfile](https://raw.githubusercontent.com/henglgh/articles/main/static/images/ceph/s3browser-upfile.png)
+![upfile](https://raw.githubusercontent.com/agen-gh/articles/main/static/images/ceph/s3browser-upfile.png)
 
 如果上述都没有任何问题，那就表示当前对象存储集群正常，客户端与存储集群连接正常，客户端可以正常读写文件。
 

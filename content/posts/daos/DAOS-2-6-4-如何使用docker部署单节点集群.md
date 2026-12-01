@@ -229,7 +229,7 @@ CONTAINER ID   IMAGE                      COMMAND        CREATED          STATUS
 &nbsp;
 &nbsp;
 # 7. 集群部署
-单机集群部署可以参考[DAOS 2.6.4：单节点集群部署](https://henglgh.github.io/articles/posts/daos/DAOS-2-6-4-单节点集群部署.md)。
+单机集群部署可以参考[DAOS 2.6.4：单节点集群部署](https://agen-gh.github.io/articles/posts/daos/DAOS-2-6-4-单节点集群部署.md)。
 
 &nbsp;
 &nbsp;

@@ -1,4 +1,4 @@
-baseURL = 'https://henglgh.github.io/articles'
+baseURL = 'https://agen-gh.github.io/articles'
 languageCode = 'en-us'
 timeZone = "Asia/Shanghai"
 title = '只是笔记'
@@ -16,7 +16,7 @@ ignoreFiles = ["themes/.*/content/.*"]
   [[params.social]]
     name = "GitHub"
     icon = "github"
-    url = "https://github.com/henglgh/articles"
+    url = "https://github.com/agen-gh/articles"
 
 [outputs]
   home = ["HTML", "JSON"]

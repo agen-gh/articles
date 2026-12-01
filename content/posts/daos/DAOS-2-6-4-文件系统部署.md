@@ -8,7 +8,7 @@ tags: [daos]
 # 1. 前言
 本文将详细介绍如何在 `almalinux 8.9` 上搭建 DAOS 文件系统，DAOS 版本为 `2.6.4`。
 
-本文默认已提前部署好DAOS集群，如果没有部署，参考 [DAOS 2.6.4：多节点集群部署](https://henglgh.github.io/articles/posts/daos/DAOS-2-6-4-多节点集群部署.md)。
+本文默认已提前部署好DAOS集群，如果没有部署，参考 [DAOS 2.6.4：多节点集群部署](https://agen-gh.github.io/articles/posts/daos/DAOS-2-6-4-多节点集群部署.md)。
 
 # 2. 文件系统搭建
 ## 2.1. 创建pool

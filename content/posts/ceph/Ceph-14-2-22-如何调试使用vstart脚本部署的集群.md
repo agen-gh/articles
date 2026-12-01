@@ -7,7 +7,7 @@ tags: [ceph]
 
 # 1. 前言
 
-使用 vstart.sh 脚本部署的集群是建立在本地已经编译的 Ceph 源码基础上的。因此如果需要调试 vstart.sh 脚本部署的集群，需要在本地编译 Ceph 源码。关于 Ceph 源码的编译方法，本文不再赘述，详细请参考 [如何编译 Ceph 源码](https://henglgh.github.io/articles/posts/ceph/Ceph-14-2-22-如何编译Ceph源码.md)。
+使用 vstart.sh 脚本部署的集群是建立在本地已经编译的 Ceph 源码基础上的。因此如果需要调试 vstart.sh 脚本部署的集群，需要在本地编译 Ceph 源码。关于 Ceph 源码的编译方法，本文不再赘述，详细请参考 [如何编译 Ceph 源码](https://agen-gh.github.io/articles/posts/ceph/Ceph-14-2-22-如何编译Ceph源码.md)。
 
 本文将着重介绍如何在 `ubuntu 18.04` 中调试使用 vstart 脚本部署的 ceph 集群，ceph 版本为 `14.2.22`。
 
