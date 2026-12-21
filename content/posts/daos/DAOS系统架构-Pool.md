@@ -1,11 +1,9 @@
 ---
-title: "[DAOS] Pool介绍"
+title: "DAOS 2.6.4：Pool介绍"
 date: 2025-04-23T13:34:00+0800
-description: "本文详细介绍DAOS.2.6.0中Pool（存储池）设计思想。"
+description: "本文详细介绍DAOS.2.6.4中Pool（存储池）设计思想。"
 tags: [daos]
 ---
-
-> daos:           2.6.0
 
 # 1. 概述
 存储池是一组target的集合，这些target是分布在不同存储节点上。数据和元数据被分布在这些target上以实现水平可扩展，同时对数据和元数据采用副本和纠删码容错机制来确保持久性和可用性。

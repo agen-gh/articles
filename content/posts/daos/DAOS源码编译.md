@@ -1,27 +1,22 @@
 ---
-title: "[DAOS] 源码编译"
+title: "DAOS 2.6.4：源码编译"
 date: 2024-12-09T16:48:47+0800
-description: "本文详细介绍如何在almalinux8.9上编译DAOS.2.6.0源码。"
+description: "本文详细介绍如何在 almalinux 8.9 上编译 DAOS.2.6.4 源码。"
 tags: [daos]
 ---
 
 # 1. 前言
-本文详细介绍如何在almalinux8.9上编译DAOS.2.6.0源码。系统环境如下：
-```bash
-daos:           2.6.0
-linux os:       almalinux 8.9
-linux kernel:   4.18.0-513.5.1.el8_9.x86_64
-```
 DAOS从2.0.0开始是一个全新的架构设计，与1.x版本是不兼容的。另外，从2.6.0开始，DAOS开始支持Metadata-on-SSD，即支持非Intel Optane设备。
+本文详细介绍如何在almalinux8.9上编译DAOS源码，DAOS版本为`2.6.4`。
 
 &nbsp;
 &nbsp;
 # 2. yum源配置
 ## 2.1. 配置DAOS yum源
 ```bash
-[daos-2.6.0]
-name=DAOS v2.6.0 Packages Packages
-baseurl=https://packages.daos.io/v2.6.0/EL8/packages/x86_64/
+[daos-2.6.4]
+name=DAOS v2.6.4 Packages Packages
+baseurl=https://packages.daos.io/v2.6.4/EL8/packages/x86_64/
 enabled=1
 #gpgcheck=1
 gpgcheck=0
@@ -49,7 +44,7 @@ dnf make cache
 &nbsp;
 # 3. 源码获取
 ```bash
-git clone --recurse-submodules --depth=1 -b v2.6.0 https://github.com/daos-stack/daos.git
+git clone --recurse-submodules --depth=1 -b v2.6.4 https://github.com/daos-stack/daos.git
 cd daos
 ```
 - 测试发现，编译DAOS时，必须要通过git clone方式获取源码，通过下载zip包的方式，编译时会失败。因为在DAOS的编译配置文件中，会检查git仓库是否存在，如果不存在，则编译会失败。

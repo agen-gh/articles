@@ -1,11 +1,9 @@
 ---
-title: "[DAOS] Object介绍"
+title: "DAOS 2.6.4：Object介绍"
 date: 2025-04-25T09:00:00+0800
-description: "本文详细介绍DAOS.2.6.0中Object（对象）的设计思想"
+description: "本文详细介绍DAOS.2.6.4中Object（对象）的设计思想"
 tags: [daos]
 ---
-
-> daos:           2.6.0
 
 # 1. 概述
 DAOS对象负责存储用户的数据，它由对象ID标识，该对象ID在其所属的DAOS容器中是唯一的。对象可以分布在存储池中的任意target上，以实现性能和弹性。下图有助于理解DAOS对象在存储层次结构中的位置。

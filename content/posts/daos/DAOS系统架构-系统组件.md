@@ -1,11 +1,9 @@
 ---
-title: "[DAOS] 组件介绍"
+title: "DAOS 2.6.4：组件介绍"
 date: 2025-04-03T16:03:00+0800
-description: "本文详细介绍DAOS.2.6.0系统组件。"
+description: "本文详细介绍DAOS.2.6.4系统组件。"
 tags: [daos]
 ---
-
-> daos:           2.6.0
 
 # 1. 概述
 ![system_architecture](https://raw.githubusercontent.com/agen-gh/articles/main/static/images/daos/system_architecture.png)

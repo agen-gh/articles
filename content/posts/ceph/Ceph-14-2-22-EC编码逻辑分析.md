@@ -1,20 +1,14 @@
 ---
-title: "[Ceph] 纠删码编码逻辑分析"
+title: "Ceph 14.2.22：EC编码逻辑分析"
 date: 2021-05-13T14:50:57+0800
 description: "本文从ceph源码角度详细讲解ceph纠删码机制中编码部分的逻辑以及实现过程。"
 tags: [ceph]
 ---
 
 # 前言
-本文从ceph源码角度详细讲解ceph纠删码机制中编码部分的逻辑以及实现过程。源码环境如下：
-```bash
-ceph:           14.2.22
-```
+本文详细讲解Ceph EC机制中编码部分的逻辑以及实现过程，Ceph版本为`14.2.22`。
 
-&nbsp;
-&nbsp;
 # encode_and_write
----
 文件路径：`ceph/src/osd/ECTransaction.cc`
 osd在写数据时，最终会通过encode_and_write函数，该函数中会先根据数据块编码生成校验块，最后将数据块和校验块一起写入底层。
 
@@ -61,7 +55,6 @@ void encode_and_write(pg_t pgid, const hobject_t &oid, const ECUtil::stripe_info
 ```
 &nbsp;
 # ECUtil::encode
----
 文件路径：`ceph/src/osd/ECUtil.cc`
 上面分析到，encode_and_write函数会调用encode计算校验块数据，encode是类ECUtil的方法。该方法将循环读取一个条带数据(数据块)，调用相应接口，编码出校验块数据，最后将单条带数据(数据块+校验块)有序地追加到bufferlist结构中。
 ![在这里插入图片描述](https://i-blog.csdnimg.cn/blog_migrate/a6c687044a5310866470cc3ffe088579.png)
@@ -110,7 +103,6 @@ int ECUtil::encode(const stripe_info_t &sinfo, ErasureCodeInterfaceRef &ec_impl,
 ```
 &nbsp;
 # ErasureCode::encode
----
 文件路径：`ceph/src/erasure-code/ErasureCode.cc`
 上面分析到，ECUtil::encode会调用ec_impl->encode计算校验块数据，ec_impl->encode是类ErasureCode的方法。该方法首先会调用相应接口，计算单条带数据(数据块)大小是否是blocksize的倍数，如果不是，需要对该条带数据(数据块)进行补空块。然后再调用相应接口，对条带数据(数据块+校验快)做进一步处理。
 ![在这里插入图片描述](https://i-blog.csdnimg.cn/blog_migrate/3680ed0196d7a56fa35a8c86f5fbb073.png)
@@ -140,7 +132,6 @@ int ErasureCode::encode(const set<int> &want_to_encode, const bufferlist &in, ma
 ```
 &nbsp;
 # ErasureCode::encode_prepare
----
 文件路径：`ceph/src/erasure-code/ErasureCode.cc`
 上面分析到，ErasureCode::encode会调用encode_prepare计算条带数据(数据块)是否需要补空块。encode_prepare是类ErasureCode的方法。该方法先计算需要补空字符的块的个数，根据需要补块的数量，把数据块的内容拷贝到bufferlist中。然后对补块处理。补块处理分为两部分：第一部分，最后一块有数据内容，但数据大小不满足blocksize整倍数的数据块在末尾追加空字符处理。第二部分，整个条带剩下的，直接用blocksize大小的空快覆盖处理。补块处理完毕后，再处理校验块，直接初始化新块作为校验块，然后追加到encoded中。此时的条带就被拓展成数据块+校验块。
 ![在这里插入图片描述](https://i-blog.csdnimg.cn/blog_migrate/f4a46f960018e9135c83b21e17de89ac.png)
@@ -203,7 +194,6 @@ int ErasureCode::encode_prepare(const bufferlist &raw, map<int, bufferlist> &enc
 ```
 &nbsp;
 # ErasureCodeJerasure::encode_chunks
----
 文件路径：`ceph/src/erasure-code/jerasure/ErasureCodeJerasure.cc`
 上面分析到，ErasureCode::encode会调用encode_chunks对条带数据(数据块+校验块)分离，encode_chunks是类ErasureCodeJerasure的方法。该方法将整个条带的数据按照k+m个逐个分离出来，最后调用ceph封装的接口，进入最后处理。
 ![在这里插入图片描述](https://i-blog.csdnimg.cn/blog_migrate/7d461144e1746c9d54466a7f4f255214.png)
@@ -225,7 +215,6 @@ int ErasureCodeJerasure::encode_chunks(const set<int> &want_to_encode, map<int, 
 ```
 &nbsp;
 # ErasureCodeJerasureReedSolomonVandermonde::jerasure_encode
----
 文件路径：`ceph/src/erasure-code/jerasure/ErasureCodeJerasure.cc`
 上面分析到，ErasureCodeJerasure::encode_chunks会调用jerasure_encode对条带数据(数据块+校验块)做最后处理。jerasure_encode是类ErasureCodeJerasureReedSolomonVandermonde的方法.该方法调用纠删码编码C语言接口。纠删码编码方法很多，目前使用的是范德蒙行列式编码.
 

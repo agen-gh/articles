@@ -1,11 +1,9 @@
 ---
-title: "[DAOS] dRPC通信机制介绍"
+title: "DAOS 2.6.4：dRPC通信机制介绍"
 date: 2025-07-02T16:46:40+0800
-description: "本文介绍DAOS.2.6.0通信机制中的dRPC模块设计思想。"
+description: "本文介绍DAOS.2.6.4通信机制中的dRPC模块设计思想。"
 tags: [daos]
 ---
-
-> daos:           2.6.0
 
 # 1. 概述
 dRPC（DAOS Remote Procedure Call）在DAOS中特指由DAOS开发的远程调用框架，而不是由STORJ研发的dRPC框架。`dRPC主要用于控制平面与数据平面的通信。`

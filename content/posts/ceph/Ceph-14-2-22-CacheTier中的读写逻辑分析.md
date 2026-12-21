@@ -1,20 +1,14 @@
 ---
-title: "[Ceph] CacheTier中的读写逻辑分析"
+title: "Ceph 14.2.22：CacheTier中的读写逻辑分析"
 date: 2021-05-16T14:51:29+0800
 description: "本文从ceph源码角度详细讲ceph cache tier机制中缓存层读写逻辑和实现过程。"
 tags: [ceph]
 ---
 
 # 前言
-本文从ceph源码角度详细讲ceph cache tier机制中缓存层读写逻辑和实现过程，源码环境如下：
-```bash
-ceph:           14.2.22
-```
+本文详细讲Ceph Cache Tier机制中缓存层读写逻辑和实现过程，Ceph版本为`14.2.22`。
 
-&nbsp;
-&nbsp;
 # PrimaryLogPG::do_request
----
 文件路径：`ceph/src/osd/PrimaryLogPG.cc`
 OSD在收到客户端发送的请求时，会调用do_request函数，该函数是PrimaryLogPG类的方法。在该函数中，OSD会针对客户端请求类型执行不同操作。在正常情况下，OSD会调用do_op函数来处理客户端的请求。
 
@@ -219,7 +213,6 @@ void PrimaryLogPG::do_request(OpRequestRef &op, ThreadPool::TPHandle &handle)
 &nbsp;
 &nbsp;
 # PrimaryLogPG::do_op
----
 文件路径：`ceph/src/osd/PrimaryLogPG.cc`
 do_op函数是PrimaryLogPG类的方法，该函数是OSD处理请求的通用函数。在处理cache tier时，主要通过调用agent_choose_mode和maybe_handle_cache 函数。其中agent_choose_mode是用来计算cache pool的flush mode和evict mode，并触发cache pool的flush和evict操作。maybe_handle_cache是用来处理代理读写以及是否要将读写的数据promote到cache pool中。
 
@@ -298,7 +291,6 @@ void PrimaryLogPG::do_op(OpRequestRef &op)
 &nbsp;
 &nbsp;
 # PrimaryLogPG::maybe_handle_cache
----
 文件路径：`ceph/src/osd/PrimaryLogPG.cc`
 maybe_handle_cache是PrimaryLogPG类的方法，实际上该函数并不是处理缓存读写数据的真正函数，它只是一个接口。它通过调用maybe_handle_cache_detail函数来实现具体的操作。
 
@@ -314,7 +306,6 @@ maybe_handle_cache是PrimaryLogPG类的方法，实际上该函数并不是处�
 &nbsp;
 &nbsp;
 # PrimaryLogPG::cache_result_t PrimaryLogPG::maybe_handle_cache_detail
----
 文件路径：`ceph/src/osd/PrimaryLogPG.cc`
 maybe_handle_cache_detail是PrimaryLogPG类的方法，在该函数是处理cache tier的真正入口函数。在该函数中，会提前检测要读写的object是否在当前OSD的本地中存在，如果有，就不需要对cache tier做任何操作。如果没有，则会根据cache tier策略执行代理读写。同时也会根据promote策略决定是否需要将读写的数据promote到cache pool中。
 **注：我在调试代码的时候，发现writeback模式下的新写流程和官网说的不一致。官网在描述writeback模式下，数据先写入到cache pool中，然后由cache pool中flush到base pool中。实际上调试和读源码发现，源码是先将数据写入到base pool中，然后在由base pool中promote到cache pool中，与官网说的截然相反。**
@@ -588,7 +579,6 @@ PrimaryLogPG::cache_result_t PrimaryLogPG::maybe_handle_cache_detail(OpRequestRe
 &nbsp;
 &nbsp;
 # PrimaryLogPG::promote_object
----
 文件路径： `ceph/src/osd/PrimaryLogPG.cc`
 
 ```cpp

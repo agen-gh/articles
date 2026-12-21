@@ -1,20 +1,14 @@
 ---
-title: "[Ceph] 纠删码解码逻辑分析"
+title: "Ceph 14.2.22：EC解码逻辑分析"
 date: 2021-05-14T14:51:09+0800
 description: "本文从ceph源码角度详细讲解ceph纠删码机制中解码部分的逻辑以及实现过程。"
 tags: [ceph]
 ---
 
 # 前言
-本文从ceph源码角度详细讲解ceph纠删码机制中解码部分的逻辑以及实现过程。源码环境如下：
-```bash
-ceph:           14.2.22
-```
+本文详细讲解Ceph EC机制中解码部分的逻辑以及实现过程，Ceph版本为`14.2.22`。
 
-&nbsp;
-&nbsp;
 # ECBackend::objects_read_and_reconstruct 
----
 文件路径：`ceph/src/osd/ECBackend.cc`
 osd在读数据时，最终通过ECBackend::objects_read_and_reconstruc方法，在该方法中调用ECBackend::start_read_op方法读数据。
 ```cpp
@@ -64,7 +58,6 @@ void ECBackend::objects_read_and_reconstruct(
 &nbsp;
 
 # CallClientContexts::finish
----
 文件路径：`ceph/src/osd/ECBackend.cc`
 上面分析到，ECBackend::start_read_op读完数据之后，CallClientContexts类对象会自动调用回调方法finish，finish方法会调用ECUtil::decode对读的数据进行解码。
 ```cpp
@@ -120,7 +113,6 @@ void finish(pair<RecoveryMessages *, ECBackend::read_result_t &> &in) override
 &nbsp;
 
 # ECUtil::decode
----
 文件路径：`ceph/src/osd/ECUtil.cc`
 上面分析到，ECUtil::decode方法是纠删码解码的入口，该方法中主要思路为：遍历分片组中的每一个分片，按照次序从第一个分片到最后一个分片取chunk_size大小的数据，组装成一个条带数据，然后对这个条带数据进行解码，将解码后的完整条带数据追加到bufferlist中。
 ![在这里插入图片描述](https://i-blog.csdnimg.cn/blog_migrate/7e4fdda2449bfee2b55755dd01a8f89e.png)
@@ -173,7 +165,6 @@ int ECUtil::decode(
 &nbsp;
 
 # ErasureCode::decode_concat
----
 文件路径：`ceph/src/erasure-code/ErasureCode.cc`
 上面分析到，ECUtil::decode方法最终会调用ec_impl->decode_concat对单个条带数据解码，decode_concat是类ErasureCode的方法。该方法会创建一个新的bufferlist对象，该对象用于存放解码之后的条带数据，该条带数据是完整的，没有任何缺失块。然后调用ErasureCode::_decode方法做进一步处理，最后将完整的条带数据追加到主调方法ECUtil::decode的bl参数中。
 ![在这里插入图片描述](https://i-blog.csdnimg.cn/blog_migrate/0d31df07591e0a5a00fd38f4ce978c39.png)
@@ -209,7 +200,6 @@ int ErasureCode::decode_concat(
 &nbsp;
 
 # ErasureCode::_decode
----
 文件路径：`ceph/src/erasure-code/ErasureCode.cc`
 上面分析到，ErasureCode::decode_concat会调用_decode做进一步解码操作，decode_concat是类ErasureCode的方法。该方法首先会判断当前需要解码的条带数据(数据块+校验块)是否完整，如果完整，直接将chunks中的块数据复制到decoded中。如果不完整，再执行解码前准备工作。在这个过程中，循环k+m次，检测chunks缺少多少块，并构建相同数量的空白块，追加到decode中。最后调用decode_chunks做进一步解码过程。
 ![在这里插入图片描述](https://i-blog.csdnimg.cn/blog_migrate/3d7b531b14869e5065e005d00c14128c.png)
@@ -271,7 +261,6 @@ int ErasureCode::_decode(
 **注：have和want_to_read区别：have中保存的chunks中块的编号，可能有缺失的块。want_to_read是逻辑上块的编号，一定是完整的。**
 &nbsp;
 # ErasureCodeJerasure::decode_chunks
----
 文件路径：`ceph/src/erasure-code/jerasure/ErasureCodeJerasure.cc`
 上面分析到，ErasureCode::_decode最终会调用decode_chunks方法对decoded进一步处理。decoded是类ErasureCodeJerasure的方法。在该方法中会对单条带数据进行分离，分离出解码过程需要的原数据块data和需要解码出来的数据块coding，data中一定包含数据块和校验块，coding中可能是单纯的数据块，也可能是数据块和校验块。然后调用接口做进一步处理。
 ![在这里插入图片描述](https://i-blog.csdnimg.cn/blog_migrate/99cd07489dbbcb95c8f68760634a63be.png)
@@ -311,7 +300,6 @@ int ErasureCodeJerasure::decode_chunks(const set<int> &want_to_read, const map<i
 &nbsp;
 
 # ErasureCodeJerasureReedSolomonVandermonde::jerasure_decode
----
 文件路径：`ceph/src/erasure-code/jerasure/ErasureCodeJerasure.cc`
 上面分析到，ErasureCodeJerasure::decode_chunks最终会调用jerasure_decode方法做进一步处理，jerasure_decode是ErasureCodeJerasureReedSolomonVandermonde方法。该方法调用纠删码解码C语言接口，纠删码解码方法有很多，目前使用的是范德蒙行列式解码。
 ```cpp

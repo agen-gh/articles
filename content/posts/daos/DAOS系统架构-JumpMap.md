@@ -1,11 +1,9 @@
 ---
-title: "[DAOS] JumpMap介绍"
+title: "DAOS 2.6.4：JumpMap介绍"
 date: 2025-06-10T13:10:00+0800
-description: "本文介绍DAOS.2.6.0中JumpMap算法的实现原理。"
+description: "本文介绍DAOS.2.6.4中JumpMap算法的实现原理。"
 tags: [daos]
 ---
-
-> daos:           2.6.0
 
 # 1. 概述
 `Jump Placement Map`是使用跳跃一致性哈希算法，以便在不同的故障域之间伪随机地分布对象。这样做是为了尽可能将他们分散到相互距离较远地故障域中，从而避免在当某个故障影响了整个故障域的情况下造成数据丢失。

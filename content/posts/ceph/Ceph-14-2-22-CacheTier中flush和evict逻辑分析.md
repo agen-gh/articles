@@ -1,20 +1,14 @@
 ---
-title: "[Ceph] CacheTier中flush和evict逻辑分析"
+title: "Ceph 14.2.22：CacheTier中flush和evict逻辑分析"
 date: 2021-05-15T14:51:42+0800
 description: "本文从ceph源码角度详细讲ceph cache tier机制中对象flush和evict逻辑和实现过程。"
 tags: [ceph]
 ---
 
 # 前言
-本文从ceph源码角度详细讲ceph cache tier机制中对象flush和evict逻辑和实现过程，源码环境如下：
-```bash
-ceph:           14.2.22
-```
+本文详细讲Ceph Cache Tier机制中对象flush和evict逻辑和实现过程，Ceph版本为`14.2.22`。
 
-&nbsp;
-&nbsp;
 # OSDService::agent_entry
----
 文件路径：`ceph/src/osd/OSD.cc`
 OSD服务启动过程中会创建一个名为osd_srv_agent的线程，在分层存储中，该线程负责缓存池与数据池之间的数据迁移工作。该线程一旦启动，便调用agent_entry函数，进入一个无限循环中。当需要将缓存池数据迁移到存储池中或者从缓存池中删除一些数据时，该线程会被唤醒，去执行处理缓存池中PG的任务。否则该线程会一直在这个循环中等该被唤醒。该函数主要完成以下任务：
 - 判断agent_queue是否为空，如果为空，agent线程停在这里等待被唤醒。如果不为空，继续执行下面工作；
@@ -121,7 +115,6 @@ void OSDService::agent_entry()
 从上面代码可以看到，能够打破osd_srv_agent线程处于睡眠状态的一个关键点在于agent_queue是否为非空。而agent_queue的改变是在PrimaryLogPG::agent_choose_mode函数中改变的，下文会详细分析该函数。
 &nbsp;
 # PrimaryLogPG::agent_work
----
 文件路径：`ceph/src/osd/PrimaryLog.cc`
 从上面代码的后半部分可以看到，osd_srv_agent线程会通过pg->agent_work去执行具体的任务。在agent_work函数中，主要完成以下任务：
 - 加载hit set，hit set表示缓存池命中object集合，作为后续的flush object或者evict object的参考对象集合；
@@ -353,7 +346,6 @@ bool PrimaryLogPG::agent_work(int start_max, int agent_flush_quota)
 ```
 &nbsp;
 # PrimaryLogPG::agent_maybe_evict
----
 文件路径：`ceph/src/osd/PrimaryLog.cc`
 从agent_work中可以看到，如果满足条件，则会调用agent_maybe_evict，该函数主要完成以下任务：
 -  判断当前要处理的object是否有资格被evict；
@@ -530,7 +522,6 @@ bool PrimaryLogPG::agent_maybe_evict(ObjectContextRef &obc, bool after_flush)
 &nbsp;
 &nbsp;
 # PrimaryLogPG::agent_maybe_flush
----
 文件路径：`ceph/src/osd/PrimaryLog.cc`
 从agent_work中可以看到，如果满足条件，则会调用agent_maybe_flush，该函数主要完成以下任务：
 - 判断当前object是否有资格被flush
@@ -622,7 +613,6 @@ bool PrimaryLogPG::agent_maybe_flush(ObjectContextRef &obc)
 &nbsp;
 &nbsp;
 # PrimaryLogPG::agent_choose_mode
----
 文件路径：`ceph/src/osd/PrimaryLog.cc`
 从上面函数可以看到agent_state在每个函数中都起到决定性地位。在agent_work中，agent_state->evict_mode和agent_state->flush_mode的值决定要不要进行evict和flush判断。在agent_maybe_evict和agent_maybe_flush中agent_state->evict_mode的值决定要不要直接执行evict或者flush。而agent_state值的计算过程是在agent_choose_mode函数中。该函数主要完成以下任务：
 - 统计当前PG中dirty object数量和当前PG中所有的object数量；
@@ -1003,7 +993,6 @@ skip_calc:
 &nbsp;
 &nbsp;
 # OSDService::_enqueue
----
 文件路径：`ceph/src/osd/OSD.h`
 从agent_choose_mode最后可以看到，如果缓存池需要flush或者evict，需要将待处理的PG加入到agent_queue队列中，这一动作是最终通过调用_enqueue函数实现，该函数主要完成以下任务：
 - 判断是否需要调整agent线程要处理哪个pg set；
@@ -1042,7 +1031,6 @@ void _enqueue(PG *pg, uint64_t priority)
 &nbsp;
 &nbsp;
 # OSDService::_dequeue
----
 文件路径：`ceph/src/osd/OSD.h`
 从agent_choose_mode最后可以看到，如果缓存池需不需要flush或者evict，但是如果之前agent线程有处理过该PG，需要将待处理的PG从agent_queue队列中移除掉，这一动作最终通过调用_dequeue函数实现，该函数主要完成以下任务：
 - 根据old_priority从agent_queue队列中获取到相应的pg set；

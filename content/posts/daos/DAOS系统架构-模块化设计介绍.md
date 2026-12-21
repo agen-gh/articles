@@ -1,7 +1,7 @@
 ---
-title: "[DAOS] 模块化设计介绍"
+title: "DAOS 2.6.4：模块化设计介绍"
 date: 2025-12-20T09:00:00+0800
-description: "本文详细介绍DAOS.2.6.0中模块化层级设计介绍。"
+description: "本文详细介绍DAOS.2.6.4中模块化层级设计介绍。"
 tags: [daos]
 ---
 
