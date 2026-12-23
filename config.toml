@@ -21,13 +21,6 @@ ignoreFiles = ["themes/.*/content/.*"]
 [outputs]
   home = ["HTML", "JSON"]
 
-[menus]
-  [[menu.main]]
-    #name = "Archive"
-    name = "tag"
-    url = "/tags"
-    weight = 1
-
 [markup]
   [markup.goldmark]
     [markup.goldmark.extensions]
