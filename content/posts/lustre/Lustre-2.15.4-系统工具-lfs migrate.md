@@ -1,11 +1,9 @@
 ---
-title: "[Lustre] lfs migrate逻辑分析"
+title: "Lustre 2.15.4：lfs migrate逻辑分析"
 date: 2021-07-07T16:27:14+0800
 description: "本文分析Lustre 2.15.4的lfs migrate代码逻辑"
 tags: [lustre]
 ---
-
-> lustre版本：2.15.4
 
 以下所有的代码流程参考命令`lfs migrate -c 2 ./abc/test.txt`。
 

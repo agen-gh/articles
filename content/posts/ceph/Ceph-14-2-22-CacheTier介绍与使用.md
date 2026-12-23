@@ -9,8 +9,6 @@ tags: [ceph]
 
 ![os-recommend](https://raw.githubusercontent.com/agen-gh/articles/main/static/images/ceph/ceph-14-cache-tiering.png)
 
-![os-recommend](../../../static/images/ceph/ceph-14-cache-tiering.png)
-
 上图展示的是Ceph 存储系统中的分级缓存（Cache Tiering）机制。简单来说，这是一种通过“高速缓存盘”来加速“慢速存储盘”读写性能的技术。
 
 Ceph 的分级缓存机制将存储分为两个层级：

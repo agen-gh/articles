@@ -1,20 +1,13 @@
 ---
-title: "[Lustre] 基于ldiskfs存储的多机集群部署"
+title: "Lustre 2.15.4：基于ldiskfs存储的多机集群部署"
 date: 2021-07-03T10:27:18+0800
 description: "本文详细介绍如何在almalinux8.9上部署基于ldiskfs的lustre主备模式的多机集群。"
 tags: [lustre]
 ---
 
 # 1. 前言
-本文详细介绍如何在almalinux8.9上部署基于ldiskfs的lustre主备模式的多机集群。系统环境如下：
-```bash
-lustre:         2.15.4
-linux os:       almalinux 8.9
-linux kernel:   4.18.0-513.5.1.el8_9.x86_64
-```
+本文详细介绍如何在 `almalinux 8.9` 部署基于ldiskfs的lustre主备模式的多机集群，lustre版本为`2.15.4`，linux内核版本为`4.18.0-513.5.1`。
 
-&nbsp;
-&nbsp;
 # 2. 集群规划
 ```bash
 mgt      192.168.3.11:192.168.3.12
@@ -23,8 +16,6 @@ ost0     192.168.3.11:192.168.3.12
 client   192.168.3.13
 ```
 
-&nbsp;
-&nbsp;
 # 3. 系统设置
 ## 3.1. 防火墙设置
 ### 3.1.1. 关闭防火墙
@@ -50,8 +41,6 @@ getenforce
 ```
 如果输出结果是disabled，表明selinux已经关闭。
 
-&nbsp;
-&nbsp;
 ## 3.3. yum源配置
 ### 3.3.1. 添加Lustre yum源
 在`/etc/yum.repos.d`目录下新增`lustre-online.repo`文件并添加以下内容：
@@ -88,8 +77,6 @@ gpgcheck=0
 countme=1
 ```
 
-&nbsp;
-&nbsp;
 # 4. 安装软件
 因为Lustre是内核态文件系统，所有的软件包都需要与编译时的kernel版本匹配。Lustre提供2种安装方式：`dkms`和`kmod`。
 
@@ -149,8 +136,6 @@ dnf clean all && dnf makecache
 dnf install kmod-lustre-client lustre-client
 ```
 
-&nbsp;
-&nbsp;
 # 5. 集群部署
 ## 5.1. 服务端
 ### 5.1.1. 加载lustre内核模块
@@ -299,7 +284,5 @@ mkdir -p /mnt/fs00
 mount -t lustre 192.168.3.11@tcp0:192.168.3.12@tcp0:/fs00 /mnt/fs00 -v
 ```
 
-&nbsp;
-&nbsp;
 # 6. 参考资料
 - [https://wiki.lustre.org/Category:Lustre_Systems_Administration](https://wiki.lustre.org/Category:Lustre_Systems_Administration)

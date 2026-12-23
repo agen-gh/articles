@@ -1,21 +1,13 @@
 ---
-title: "[Lustre] 基于zfs存储类型的源码编译"
+title: "Lustre 2.15.4：基于zfs存储类型的源码编译"
 date: 2021-07-05T10:27:15+0800
 description: "本文详细介绍如何编译后端存储类型为zfs的lustre源码，并制作离线rpm安装包。"
 tags: [lustre]
 ---
 
 # 1. 前言
-本文详细介绍如何编译后端存储类型为zfs的lustre源码，并制作离线rpm安装包。系统环境如下：
-```bash
-lustre:         2.15.4
-zfs:            2.1.11
-linux os:       almalinux 8.9
-linux kernel:   4.18.0-513.5.1.el8_9.x86_64
-```
+本文详细介绍如何在 `almalinux 8.9` 编译后端存储类型为zfs的lustre源码，并制作离线rpm安装包，lustre版本为`2.15.4`，zfs版本为`2.1.11`，linux内核版本为`4.18.0-513.5.1`。
 
-&nbsp;
-&nbsp;
 # 2. 准备
 ## 2.1. 配置软件仓库源
 ### 2.1.1. 更换almalinux软件仓库源
@@ -36,8 +28,6 @@ dnf config-manager --enable appstream baseos extras powertools ha
 dnf makecache
 ```
 
-&nbsp;
-&nbsp;
 # 3. 编译zfs
 lustre 2.15.4发布日志中建议zfs版本为2.1.11或者更高版本，因此需要自己编译zfs。openzfs提供了关于zfs详细文档，详细内容参考[https://openzfs.github.io/openzfs-docs](https://openzfs.github.io/openzfs-docs)。
 
@@ -74,8 +64,6 @@ bash autogen.sh
 make rpms -j4
 ```
 
-&nbsp;
-&nbsp;
 # 4. 编译lustre
 ## 4.1. 安装依赖
 ### 4.1.1. 安装内核包
@@ -151,8 +139,6 @@ make clean
 make rpms -j4
 ```
 
-&nbsp;
-&nbsp;
 # 5. 参考资料
 - [https://wiki.lustre.org/Compiling_Lustre](https://wiki.lustre.org/Compiling_Lustre)
 - [https://wiki.whamcloud.com/display/PUB/Building+Lustre+from+Source](https://wiki.whamcloud.com/display/PUB/Building+Lustre+from+Source)

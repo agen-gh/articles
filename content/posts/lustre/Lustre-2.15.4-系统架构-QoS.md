@@ -1,11 +1,9 @@
 ---
-title: "[Lustre] QoS的介绍与使用"
+title: "Lustre 2.15.4：QoS的介绍与使用"
 date: 2021-07-06T16:27:14+0800
 description: "本文介绍Lustre 2.15.4的Qos功能和使用方法。"
 tags: [lustre]
 ---
-
-> lustre版本：2.15.4
 
 # 1. 简介
 QoS（Quality of Service）服务质量。

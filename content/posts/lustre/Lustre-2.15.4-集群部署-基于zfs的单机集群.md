@@ -1,20 +1,13 @@
 ---
-title: "[Lustre] 基于zfs存储的单机集群部署"
+title: "Lustre 2.15.4：基于zfs存储的单机集群部署"
 date: 2021-07-01T10:27:16+0800
 description: "本文详细介绍如何在almalinux8.9上联网部署基于zfs的lustre单机集群。"
 tags: [lustre]
 ---
 
 # 1. 前言
-本文详细介绍如何在almalinux8.9上联网部署基于zfs的lustre单机集群。系统环境如下：
-```bash
-lustre:         2.15.4
-linux os:       almalinux 8.9
-linux kernel:   4.18.0-513.5.1.el8_9.x86_64
-```
+本文详细介绍如何在 `almalinux 8.9` 联网部署基于zfs的lustre单机集群，lustre版本为`2.15.4`，linux内核版本为`4.18.0-513.5.1`。
 
-&nbsp;
-&nbsp;
 # 2. 集群规划
 ```bash
 mgt        192.168.3.11
@@ -23,8 +16,6 @@ ost0       192.168.3.11
 client     192.168.3.12
 ```
 
-&nbsp;
-&nbsp;
 # 3. 系统设置
 该部分服务端和客户端都需要设置。
 ## 3.1. 防火墙设置
@@ -87,8 +78,6 @@ gpgcheck=0
 countme=1
 ```
 
-&nbsp;
-&nbsp;
 # 4. 安装软件
 因为Lustre是内核态文件系统，所有的软件包都需要与编译时的kernel版本匹配。Lustre提供2种安装方式：`dkms`和`kmod`。
 
@@ -155,8 +144,6 @@ dnf install --allowerasing kernel-`uname -r` kernel-modules-`uname -r` kernel-to
 dnf install kmod-lustre-client lustre-client
 ```
 
-&nbsp;
-&nbsp;
 # 5. 集群部署
 ## 5.1. 服务端
 ### 5.1.1. 加载zfs和lustre内核模块
@@ -310,8 +297,6 @@ mkdir -p /mnt/fs00
 mount -t lustre 192.168.3.11@tcp0:/fs00 /mnt/fs00 -v
 ```
 
-&nbsp;
-&nbsp;
 # 6. 集群卸载
 ## 6.1. 服务端
 ### 6.1.1. 关闭所有的服务
@@ -333,7 +318,5 @@ zpool destroy mdtpool
 zpool destroy ostpool
 ```
 
-&nbsp;
-&nbsp;
 # 7. 参考资料
 - [https://wiki.lustre.org/Category:Lustre_Systems_Administration](https://wiki.lustre.org/Category:Lustre_Systems_Administration)

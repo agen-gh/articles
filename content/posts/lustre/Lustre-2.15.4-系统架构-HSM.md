@@ -1,11 +1,9 @@
 ---
-title: "[Lustre] HSM的介绍与使用"
+title: "Lustre 2.15.4：HSM的介绍与使用"
 date: 2021-07-05T16:27:15+0800
 description: "本文介绍Lustre 2.15.4的HSM功能和使用方法。"
 tags: [lustre]
 ---
-
-> lustre版本：2.15.4
 
 # 1. 简介
 HSM（Hierarchical Storage Management）是一种分层存储管理方案。在这种分层存储管理方案中，lustre文件系统与其他文件系统绑定，lustre文件系统充当高速缓存层，其他文件系统充当低速存储层。
@@ -14,8 +12,6 @@ HSM（Hierarchical Storage Management）是一种分层存储管理方案。在�
 
 当客户端读写修改文件时，如果高速缓存层文件系统中文件数据已经不存在，会触发HSM从低速存储层文件系统中拷贝数据到高速缓存层文件系统中。这个过程是由lustre agent完成。agent是运行在客户端的进程，负责高速缓存层文件系统和低速存储层文件系统之间的数据迁移。
 
-&nbsp;
-&nbsp;
 # 2. 实战
 ## 2.1. 服务端
 ### 2.1.1. 启动hsm功能
@@ -68,8 +64,6 @@ lfs hsm_state /mnt/fs00-3.11/test
 ```
 `/mnt/fs00-3.11/test`是缓存层文件系统中的文件。上面结果显示`/mnt/fs00-3.11/test`已经被flush到低速存储层文件系统中。
 
-&nbsp;
-&nbsp;
 # 3. 操作
 ## 3.1. 服务端
 ### 3.1.1. 查看hsm所有参数

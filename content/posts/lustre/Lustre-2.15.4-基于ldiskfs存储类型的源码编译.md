@@ -1,20 +1,13 @@
 ---
-title: "[Lustre] 基于ldiskfs存储类型的源码编译"
+title: "Lustre 2.15.4：基于ldiskfs存储类型的源码编译"
 date: 2021-07-04T16:27:14+0800
 description: "本文详细介绍如何编译后端存储类型为ldiskfs的lustre源码，并制作离线rpm安装包。"
 tags: [lustre]
 ---
 
 # 1. 前言
-本文详细介绍如何编译后端存储类型为ldiskfs的lustre源码，并制作离线rpm安装包。系统环境如下：
-```bash
-lustre:         2.15.4
-linux os:       almalinux 8.9
-linux kernel:   4.18.0-513.5.1.el8_9.x86_64
-```
+本文详细介绍如何在 `almalinux 8.9` 编译后端存储类型为ldiskfs的lustre源码，并制作离线rpm安装包，lustre版本为`2.15.4`，linux内核版本为`4.18.0-513.5.1`。
 
-&nbsp;
-&nbsp;
 # 2. 准备
 ## 2.1. 配置软件仓库源
 ### 2.1.1. 更换almalinux软件仓库源
@@ -35,8 +28,6 @@ dnf config-manager --enable appstream baseos extras powertools ha
 dnf makecache
 ```
 
-&nbsp;
-&nbsp;
 # 3. 编译kernel
 ## 3.1. 安装依赖
 ### 3.1.1. 安装内核相关包
@@ -139,8 +130,6 @@ rpmbuild -bb --noclean --noprep --with firmware --with baseonly \
 ```
 一定要添加参数`--noclean --noprep`，防止重新执行初始化阶段，重新覆盖已修改的内容。
 
-&nbsp;
-&nbsp;
 # 4. 编译lustre
 ## 4.1. 安装依赖
 ### 4.1.1. 安装打入补丁的内核
@@ -240,8 +229,6 @@ make clean
 make rpms -j4
 ```
 
-&nbsp;
-&nbsp;
 # 5. 参考资料
 - [https://wiki.lustre.org/Compiling_Lustre](https://wiki.lustre.org/Compiling_Lustre)
 - [https://wiki.whamcloud.com/display/PUB/Building+Lustre+from+Source](https://wiki.whamcloud.com/display/PUB/Building+Lustre+from+Source)

@@ -1,21 +1,13 @@
 ---
-title: "[Lustre] 基于zfs的高可用集群部署"
+title: "Lustre 2.15.4：基于zfs的高可用集群部署"
 date: 2021-07-02T10:27:16+0800
 description: "本文详细介绍如何在almalinux8.9上部署基于zfs的lustre主备模式的高可用集群。"
 tags: [lustre]
 ---
 
 # 1. 前言
-本文详细介绍如何在almalinux8.9上部署基于zfs的lustre主备模式的高可用集群。系统环境如下：
-```bash
-lustre:         2.15.4
-pacemaker:      2.0.5
-linux os:       almalinux 8.9
-linux kernel:   4.18.0-513.5.1.el8_9.x86_64
-```
+本文详细介绍如何在 `almalinux 8.9` 部署基于zfs的lustre主备模式的高可用集群，lustre版本为`2.15.4`，pacemaker版本为`2.0.5`，linux内核版本为`4.18.0-513.5.1`。
 
-&nbsp;
-&nbsp;
 # 2. 集群规划
 ```bash
 mgt         192.168.3.11 192.168.3.12
@@ -26,18 +18,12 @@ pacemaker   192.168.3.11 192.168.3.12
 corosync    192.168.3.11 192.168.3.12
 ```
 
-&nbsp;
-&nbsp;
 # 3. lustre集群部署
-lustre主备模式的集群详细部署文档可以参照[Lustre集群部署-基于zfs的多机集群]({{< ref "Lustre集群部署-基于zfs的多机集群.md" >}})，本文将不再介绍。
+lustre主备模式的集群详细部署文档可以参照[Lustre-2.15.4-集群部署-基于zfs的多机集群]({{< ref "Lustre-2.15.4-集群部署-基于zfs的多机集群.md" >}})，本文将不再介绍。
 
-&nbsp;
-&nbsp;
 # 4. pacemaker集群部署
-Lustre本身没有自动容灾机制，需要借助第三方集群管理工具pacemaker来实现高可用。pacemaker集群部署文档可以参照[pacemaker集群部署]({{< ref "pacemaker集群部署.md" >}})，本文将不再介绍。
+Lustre本身没有自动容灾机制，需要借助第三方集群管理工具pacemaker来实现高可用。pacemaker集群部署文档可以参照[Pacemaker-2-0-5-集群部署]({{< ref "Pacemaker-2-0-5-集群部署.md" >}})，本文将不再介绍。
 
-&nbsp;
-&nbsp;
 # 5. 高可用集群部署
 ## 5.1. 安装resource agent
 ### 5.1.1. 安装zfs resource agent
